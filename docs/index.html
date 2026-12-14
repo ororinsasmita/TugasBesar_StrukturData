@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Courier Delivery – DOTA 2</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Courier Delivery</h1>
+      <p>
+        Simulasi pengiriman item DOTA 2: antrean, inventory hero, dan rute
+        tercepat.
+      </p>
+    </header>
+    <nav id="nav"></nav>
+    <main>
+      <p id="msg" role="status"></p>
+
+      <section id="p-hero">
+        <div class="box">
+          <h2>Tambah hero</h2>
+          <div class="row">
+            <div>
+              <label for="hid">ID</label
+              ><input id="hid" type="number" min="1" />
+            </div>
+            <div><label for="hnm">Nama</label><input id="hnm" /></div>
+            <div>
+              <label for="hgd">Gold awal</label
+              ><input id="hgd" type="number" min="0" value="1000" />
+            </div>
+            <div>
+              <label for="hlc">Lokasi</label
+              ><select id="hlc"></select>
+            </div>
+            <div><button class="b" id="addHero">Tambah hero</button></div>
+          </div>
+        </div>
+        <div class="box">
+          <h2>Daftar hero</h2>
+          <div class="row">
+            <div>
+              <label for="hq">Cari berdasarkan ID</label
+              ><input id="hq" type="number" />
+            </div>
+          </div>
+          <div class="tw" id="heroList"></div>
+        </div>
+      </section>
+
+      <section id="p-buy">
+        <div class="box">
+          <h2>Beli item</h2>
+          <div class="row">
+            <div>
+              <label for="bh">Hero</label
+              ><select id="bh"></select>
+            </div>
+          </div>
+          <div class="cat" id="cat"></div>
+        </div>
+      </section>
+
+      <section id="p-queue">
+        <div class="box">
+          <h2>Antrean pengiriman</h2>
+          <div class="tw" id="qList"></div>
+          <p>
+            <button class="b" id="proc">Proses pengiriman berikutnya</button>
+          </p>
+          <div class="log" id="log" hidden></div>
+        </div>
+      </section>
+
+      <section id="p-inv">
+        <div class="box">
+          <h2>Inventory</h2>
+          <div id="inv"></div>
+        </div>
+      </section>
+
+      <section id="p-map">
+        <div class="box">
+          <h2>Peta dan rute</h2>
+          <div class="row">
+            <div>
+              <label for="ra">Asal</label
+              ><select id="ra"></select>
+            </div>
+            <div>
+              <label for="rb">Tujuan</label
+              ><select id="rb"></select>
+            </div>
+            <div><button class="b" id="go">Cari rute</button></div>
+          </div>
+          <p id="rres" class="empty">Pilih asal dan tujuan.</p>
+          <svg
+            id="map"
+            viewBox="0 0 440 300"
+            role="img"
+            aria-label="Peta enam lokasi"
+          ></svg>
+        </div>
+      </section>
+
+      <section id="p-cour">
+        <div class="box">
+          <h2>Status courier</h2>
+          <p id="cst"></p>
+          <div class="row">
+            <div>
+              <label for="uh">Hero pembayar (1000 gold)</label
+              ><select id="uh"></select>
+            </div>
+            <div><button class="b" id="upg">Upgrade courier</button></div>
+          </div>
+          <p class="empty">
+            Upgrade hanya sekali dan membuat waktu kirim dua kali lebih cepat.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
